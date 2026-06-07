@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ciudadanía Digital y Sexualidad en Uruguay</title>
+    <!-- Google Fonts para tipografía moderna -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- ESTILOS GENERALES Y VARIABLES --- */
+        :root {
+            --bg-primary: #f8fafc;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --accent-blue: #2563eb;
+            --accent-purple: #7c3aed;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+            --alert-bg: #fef2f2;
+            --alert-border: #fca5a5;
+            --alert-text: #991b1b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* --- MENÚ DE NAVEGACIÓN --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.1rem;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            color: var(--accent-blue);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            padding: 10rem 2rem 6rem 2rem;
+            background: radial-gradient(circle at top right, rgba(124, 58, 237, 0.08), transparent), 
+                        radial-gradient(circle at bottom left, rgba(37, 99, 235, 0.05), transparent);
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .hero-tag {
+            background-color: rgba(37, 99, 235, 0.1);
+            color: var(--accent-blue);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            line-height: 1.2;
+            max-width: 900px;
+            margin: 0 auto 1.5rem auto;
+            color: #0f172a;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* --- CONTENEDOR PRINCIPAL --- */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        section {
+            padding: 4rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        section:last-of-type {
+            border-bottom: none;
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: #0f172a;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            color: #1e293b;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            margin-bottom: 1.2rem;
+            color: #334155;
+        }
+
+        /* --- BLOQUES DE CONTENIDO DESTACADO --- */
+        .highlight-box {
+            background-color: var(--card-bg);
+            border-left: 4px solid var(--accent-blue);
+            padding: 1.5rem;
+            border-radius: 0 12px 12px 0;
+            margin: 1.5rem 0;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+        }
+
+        .highlight-box.example {
+            border-left-color: var(--accent-purple);
+            background-color: #fafafa;
+        }
+
+        .highlight-box h4 {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #0f172a;
+        }
+
+        /* --- CUADRÍCULA DE TARJETAS (RIESGOS Y TÉCNICAS) --- */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 15fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+        }
+
+        .card h3 {
+            color: var(--accent-blue);
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* --- SECCIÓN LEGAL Y URUGUAY --- */
+        .legal-list {
+            list-style: none;
+        }
+
+        .legal-item {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+        }
+
+        .legal-badge {
+            background-color: #f1f5f9;
+            color: #475569;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 0.5rem;
+        }
+
+        /* --- CANALES DE DENUNCIA (ALERTAS) --- */
+        .channels {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .channel-card {
+            background-color: var(--alert-bg);
+            border: 1px solid var(--alert-border);
+            color: var(--alert-text);
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .channel-card h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .channel-card p {
+            color: #7f1d1d;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin: 0;
+        }
+
+        /* --- REFERENCIAS --- */
+        .references {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            background-color: #f1f5f9;
+            padding: 2rem;
+            border-radius: 12px;
+        }
+
+        .references ul {
+            list-style-type: square;
+            padding-left: 1.5rem;
+        }
+
+        .references li {
+            margin-bottom: 0.8rem;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none; /* Simplificado para móviles en este diseño básico */
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- MENÚ DE NAVEGACIÓN -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">Ciudadanía Digital</div>
+            <ul class="nav-menu">
+                <li><a href="#definicion">Definición</a></li>
+                <li><a href="#riesgos">Riesgos</a></li>
+                <li><a href="#dinamica">Dinámica y Huella</a></li>
+                <li><a href="#legal">Marco Legal</a></li>
+                <li><a href="#prevencion">Prevención y Roles</a></li>
+                <li><a href="#denuncias">Denuncias</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <span class="hero-tag">Uruguay · Análisis Integral</span>
+        <h1>Ciudadanía Digital y Sexualidad</h1>
+        <p>Un análisis profundo sobre el Sexting, sus riesgos emergentes y la protección de derechos fundamentales en el entorno digital uruguayo.</p>
+    </section>
+
+    <!-- CONTENIDO GENERAL -->
+    <div class="container">
+
+        <!-- 1. DEFINICIÓN -->
+        <section id="definicion">
+            <h2>1. Definición y etimología del sexting</h2>
+            <p>La palabra <strong>sexting</strong> es un neologismo anglosajón que proviene de la contracción de los términos <em>sex</em> (sexo) y <em>texting</em> (envío de mensajes de texto). Se define como una práctica dentro de una relación sexoafectiva que consiste en la producción, envío y recepción, con <strong>consentimiento</strong>, de contenidos de índole sexual o erótico (fotografías, audios, videos o stickers) a través de dispositivos tecnológicos.</p>
+            
+            <p>Es fundamental comprender que el sexting, en su esencia, es una forma compartida de expresar y experimentar la sexualidad en el entorno digital. Sin embargo, la línea divisoria entre una práctica privada y un problema grave de violencia digital es el consentimiento.</p>
+
+            <div class="highlight-box example">
+                <h4>Ejemplo ilustrativo:</h4>
+                <p>Un adolescente se toma una fotografía íntima y se la envía a su pareja en un marco de confianza mutua. Semanas después, tras una discusión, la pareja decide mostrar esa foto en un grupo de WhatsApp del liceo para humillarlo. En este caso, la producción fue voluntaria, pero la difusión no fue consentida, lo que transforma una práctica de sexting en una forma de <strong>violencia sexual digital</strong>.</p>
+            </div>
+        </section>
+
+        <!-- 2. EL CONFLICTO -->
+        <section id="conflicto">
+            <h2>2. Producción voluntaria vs. Consentimiento de difusión</h2>
+            <p>Uno de los mayores desafíos para las instituciones educativas y las familias es entender que las imágenes suelen obtenerse de manera consciente: el joven se filma o permite que lo filmen. El conflicto surge porque <strong>aceptar ser tomado por una cámara no equivale a dar permiso para que esa imagen sea publicada</strong> en redes sociales o enviada a terceros.</p>
+            
+            <p>Una vez que el contenido sale del ámbito privado pactado, deja de ser sexting para convertirse en <strong>violencia mediática y simbólica</strong>. El emisor pierde el control total sobre el recorrido de la imagen, la cual puede ser descargada, editada o subida a servidores fuera del país, dificultando severamente su gestión y eliminación.</p>
+        </section>
+
+        <!-- 3. MODALIDADES DE RIESGO -->
+        <section id="riesgos">
+            <h2>3. Modalidades de riesgo y violencia digital</h2>
+            <p>El entorno digital presenta riesgos específicos que exceden por completo el intercambio erótico inicial:</p>
+            
+            <div class="grid">
+                <div class="card">
+                    <h3>Difusión sin consentimiento</h3>
+                    <p>Divulgación de material íntimo sin el permiso del titular. Afecta desproporcionadamente a las mujeres, reproduciendo violencia de género al adjudicarles la responsabilidad por haberse tomado la foto.</p>
+                </div>
+                <div class="card">
+                    <h3>Sextorsión</h3>
+                    <p>Modalidad de extorsión donde se amenaza a la víctima con difundir su material íntimo si no accede a exigencias económicas, favores sexuales o al envío de más contenido.</p>
+                </div>
+                <div class="card">
+                    <h3>Grooming</h3>
+                    <p>Práctica delictiva en la que un adulto contacta a un menor de edad ganando su confianza para obtener material sexual o concertar un encuentro con fines de abuso.</p>
+                </div>
+                <div class="card">
+                    <h3>Deep Fake / Porn Deep Fake</h3>
+                    <p>Uso de Inteligencia Artificial para superponer de forma hiperrealista el rostro de una persona en cuerpos o videos eróticos de terceros sin su autorización.</p>
+                </div>
+                <div class="card">
+                    <h3>Doxing</h3>
+                    <p>Investigación y publicación de datos personales (dirección, liceo, teléfono) junto con las fotos íntimas para identificar públicamente a la víctima y potenciar el daño.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4 Y 5. DINÁMICA DIGITAL Y HUELLA -->
+        <section id="dinamica">
+            <h2>4. Dinámica digital, algoritmos y huella digital</h2>
+            <p>La arquitectura de las plataformas actuales se rige por la <strong>economía de la atención</strong>, diseñada para retener a los usuarios mediante mecanismos de gratificación inmediata (likes, notificaciones) que estimulan la liberación de dopamina. Esta misma lógica facilita la <strong>viralización</strong> masiva en cuestión de segundos.</p>
+            
+            <div class="highlight-box">
+                <h4>La permanencia en la red</h4>
+                <p>Los algoritmos jerarquizan el contenido con más interacciones, haciendo que una imagen íntima se propague fuera del círculo original. En internet <strong>no existe un "derecho al olvido" 100% efectivo</strong>; los registros en caché y las copias de otros usuarios hacen que la información perdure de forma indefinida.</p>
+            </div>
+
+            <h3>Impacto en la reputación y la ausencia de refugio</h3>
+            <p>Cada actividad online construye una <strong>huella digital</strong> indisoluble. Un episodio de difusión de imágenes íntimas puede actuar como un filtro negativo en una futura búsqueda laboral, dado que los reclutadores rastrean antecedentes en la web de forma estándar.</p>
+            <p>A diferencia del acoso presencial, el hostigamiento digital es <strong>omnipresente</strong>; la víctima no tiene un espacio de refugio físico, ya que la violencia continúa reproduciéndose e impactando de forma psicológica aun cuando se encuentra desconectada.</p>
+        </section>
+
+        <!-- 6. MARCO LEGAL URUGUAYO -->
+        <section id="legal">
+            <h2>6. Marco Legal en Uruguay</h2>
+            <p>Uruguay cuenta con una legislación robusta y específica destinada a proteger los derechos humanos en los entornos virtuales:</p>
+            
+            <div class="legal-list">
+                <div class="legal-item">
+                    <span class="legal-badge">Ley N° 19.580 · Art. 92</span>
+                    <h3>Violencia hacia las Mujeres basada en Género</h3>
+                    <p>Castiga a quien difunda o ceda imágenes de contenido íntimo sin autorización con penas de <strong>6 meses de prisión a 2 años de penitenciaría</strong>. La ley aclara estrictamente que nunca se considera válida la autorización otorgada por un menor de 18 años.</p>
+                </div>
+
+                <div class="legal-item">
+                    <span class="legal-badge">Ley N° 19.580 · Art. 94</span>
+                    <h3>Penalización del Grooming</h3>
+                    <p>Sanciona penalmente el contacto con menores con fines sexuales por medios telemáticos o tecnológicos, estableciendo penas de hasta <strong>4 años de prisión</strong>.</p>
+                </div>
+
+                <div class="legal-item">
+                    <span class="legal-badge">Ley N° 18.331</span>
+                    <h3>Protección de Datos Personales</h3>
+                    <p>Determina explícitamente que las imágenes y los videos son datos personales de carácter sensible, debiendo ser protegidos como un derecho humano fundamental.</p>
+                </div>
+
+                <div class="legal-item">
+                    <span class="legal-badge">Ley N° 17.823</span>
+                    <h3>Código de la Niñez y la Adolescencia</h3>
+                    <p>Garantiza el derecho a la privacidad de los menores, prohibiendo taxativamente el uso de su imagen de formas que puedan generarles un perjuicio o individualizarlos de manera negativa.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7 Y 8. PREVENCIÓN Y ROL ADULTO -->
+        <section id="prevencion">
+            <h2>7. Rol del adulto responsable y prevención técnica</h2>
+            <p>El rol de las familias y el cuerpo docente no debe ser la prohibición absoluta —la cual únicamente fomenta el ocultamiento— sino el acompañamiento y la <strong>mediación activa</strong> bajo los conceptos de <em>Cuidadanía</em>.</p>
+            
+            <div class="grid">
+                <div class="card">
+                    <h3>Acompañamiento Adulto</h3>
+                    <p><strong>No revictimización:</strong> Ante una crisis, el adulto jamás debe culpar al menor por haberse tomado la fotografía. La vergüenza es el principal vector de poder del agresor; hay que romper el círculo escuchando con empatía.</p>
+                </div>
+                <div class="card">
+                    <h3>Medidas Técnicas</h3>
+                    <ul>
+                        <li><strong>Anonimización:</strong> Si se practica sexting de forma consensuada, evitar rasgos distintivos (tatuajes, rostro, marcas corporales, entorno doméstico).</li>
+                        <li><strong>Higiene de Datos:</strong> Borrar de forma definitiva el contenido íntimo tras su uso y tapar físicamente la webcam de los ordenadores.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. CANALES DE DENUNCIA -->
+        <section id="denuncias">
+            <h2>8. Recursos de ayuda y canales de denuncia en Uruguay</h2>
+            <p>Ante cualquier vulneración, sospecha de delito digital o exposición no consentida de material íntimo, se puede recurrir inmediatamente a los siguientes canales oficiales:</p>
+            
+            <div class="channels">
+                <div class="channel-card">
+                    <h4>Línea Azul (INAU)</h4>
+                    <p>0800-5050</p>
+                    <small>Orientación y denuncia en casos de niños y adolescentes.</small>
+                </div>
+                <div class="channel-card">
+                    <h4>Unidad de Cibercrimen</h4>
+                    <p>2030-4625</p>
+                    <small>Ministerio del Interior. Investigación de delitos informáticos.</small>
+                </div>
+                <div class="channel-card">
+                    <h4>URCDP</h4>
+                    <p>Denuncia Web</p>
+                    <small>Control de Datos Personales por uso ilícito de información privada.</small>
+                </div>
+            </div>
+            <p style="margin-top: 1.5rem; font-size: 0.95rem; text-align: center; color: var(--text-muted);">
+                *Asimismo, recuerda utilizar las herramientas integradas de <strong>reporte, bloqueo y solicitud de baja de contenido</strong> que ofrecen plataformas como Instagram, TikTok y Facebook.
+            </p>
+        </section>
+
+        <!-- REFERENCIAS BIBLIOGRÁFICAS -->
+        <section class="references">
+            <h3>Referencias bibliográficas</h3>
+            <ul>
+                <li>Agencia de Gobierno Electrónico y Sociedad de la Información y del Conocimiento (Agesic). (2025). <em>La red delante de las pantallas: Acompañar y sostener a niñas, niños y adolescentes en el entorno digital</em>. Montevideo, Uruguay.</li>
+                <li>Agesic. (s.f.). <em>Violencia sexual en el entorno digital</em>. Disponible en gub.uy.</li>
+                <li>Faro Digital. (2024). <em>Guía Ema: Para el abordaje de casos de difusión de contenido íntimo sexual sin consentimiento en ámbitos educativos</em>.</li>
+                <li>Faro Digital. (2023). <em>Guía de acompañamiento de adolescencias en entornos digitales</em>.</li>
+                <li>UNICEF, Gobierno de la Provincia de Buenos Aires y Faro Digital. (2017). <em>Guía de sensibilización sobre Convivencia Digital</em>.</li>
+                <li>República Oriental del Uruguay. (2017). <em>Ley N° 19.580: Violencia hacia las mujeres basada en género</em>.</li>
+                <li>República Oriental del Uruguay. (2008). <em>Ley N° 18.331: Protección de Datos Personales y Acción de "Habeas Data"</em>.</li>
+            </ul>
+        </section>
+
+    </div>
+
+</body>
+</html>
